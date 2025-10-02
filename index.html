@@ -196,6 +196,22 @@
   </div>
 </section>
 
+<style>
+  .frase {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #444;
+    border-left: 4px solid #ff9800;
+    padding-left: 1rem;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+  }
+
+  .frase.mostrar {
+    opacity: 1;
+  }
+</style>
+
 <script>
   const frases = [
     "Cada pequeño paso te acerca a tu meta.",
@@ -206,14 +222,21 @@
     "Haz hoy lo que otros no quieren, haz mañana lo que otros no pueden."
   ];
 
+  const fraseElemento = document.getElementById("frase");
+
   function mostrarFrase() {
     const index = Math.floor(Math.random() * frases.length);
-    document.getElementById("frase").innerText = frases[index];
+    fraseElemento.classList.remove("mostrar"); // Reiniciar animación
+    setTimeout(() => {
+      fraseElemento.innerText = frases[index];
+      fraseElemento.classList.add("mostrar");
+    }, 100); // Pequeño retraso para reiniciar el fade-in
   }
 
-  // Mostrar una frase aleatoria al cargar la página
+  // Mostrar frase al cargar la página
   window.onload = mostrarFrase;
 </script>
+
 
 
   <section id="contacto">
@@ -237,4 +260,5 @@
   </script>
 </body>
 </html>
+
 
