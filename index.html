@@ -189,14 +189,32 @@
   </section>
 
   <section id="frases">
-    <h3>Frases motivacionales</h3>
-    <div class="frases">
-      <p class="frase">“Cada pequeño paso te acerca a tu meta.”</p>
-      <p class="frase">“El éxito es la suma de pequeños esfuerzos repetidos día tras día.”</p>
-      <p class="frase">“Nunca es tarde para empezar de nuevo.”</p>
-      <p class="frase">“Tu única competencia sos vos mismo de ayer.”</p>
-    </div>
-  </section>
+  <h3>Frases motivacionales</h3>
+  <div class="frases">
+    <p id="frase" class="frase">Haz clic en el botón para ver una frase motivadora.</p>
+    <button onclick="mostrarFrase()" class="btn">Ver frase</button>
+  </div>
+</section>
+
+<script>
+  const frases = [
+    "Cada pequeño paso te acerca a tu meta.",
+    "El éxito es la suma de pequeños esfuerzos repetidos día tras día.",
+    "Nunca es tarde para empezar de nuevo.",
+    "Tu única competencia sos vos mismo de ayer.",
+    "Cree en ti mismo y estarás a mitad de camino.",
+    "Haz hoy lo que otros no quieren, haz mañana lo que otros no pueden."
+  ];
+
+  function mostrarFrase() {
+    const index = Math.floor(Math.random() * frases.length);
+    document.getElementById("frase").innerText = frases[index];
+  }
+
+  // Mostrar una frase aleatoria al cargar la página
+  window.onload = mostrarFrase;
+</script>
+
 
   <section id="contacto">
     <h3>Contacto</h3>
@@ -219,3 +237,4 @@
   </script>
 </body>
 </html>
+
