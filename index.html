@@ -3,37 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carlos Jara | Mi Proyecto</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Mi Landing Page</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background: #222;
+      color: #fff;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    /* Menú */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    /* Menú hamburguesa */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: #333;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 1rem;
+        border-radius: 0 0 0 8px;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: linear-gradient(120deg, #ff9800, #ff5722);
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      background: #fff;
+      color: #ff5722;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #eee;
+    }
+
+    /* Secciones */
+    section {
+      padding: 2rem 1rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section h3 {
+      margin-bottom: 1rem;
+      color: #ff5722;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #222;
+      color: #fff;
+      margin-top: 2rem;
+    }
+  </style>
 </head>
 <body>
-  <!-- Encabezado -->
-  <header class="hero">
-    <h1>Hola, soy Carlos 👋</h1>
-    <p>Creador de contenido y estudiante de informática.</p>
-    <a href="#contacto" class="btn">Contáctame</a>
+  <header>
+    <div class="container">
+      <h1>Mi Landing</h1>
+      <span class="menu-toggle">☰</span>
+      <nav>
+        <ul>
+          <li><a href="#sobre">Sobre mí</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- Sobre mí -->
-  <section class="about">
-    <h2>Sobre este proyecto</h2>
-    <p>
-      Esta es mi primera landing page en GitHub Pages. 
-      Aquí compartiré ideas, proyectos y lo que estoy construyendo paso a paso.
-    </p>
+  <section class="hero">
+    <h2>Bienvenido a mi página</h2>
+    <p>Este es un espacio donde comparto información, ideas y proyectos. Todo libre y sin problemas de copyright.</p>
+    <a href="#contacto" class="btn">Contáctame</a>
   </section>
 
-  <!-- Contacto -->
-  <section id="contacto" class="contact">
-    <h2>Contacto</h2>
-    <p>Puedes escribirme a:</p>
-    <a href="mailto:tuemail@ejemplo.com" class="btn">Enviar correo</a>
+  <section id="sobre">
+    <h3>Sobre mí</h3>
+    <p>Hola, soy Carlos. Estoy aprendiendo a crear páginas web y este es mi proyecto personal. Aquí muestro ejemplos y prácticas para mejorar en el mundo digital.</p>
   </section>
 
-  <!-- Footer -->
+  <section id="servicios">
+    <h3>Lo que hago</h3>
+    <p>Ofrezco contenido original, ideas creativas y proyectos que voy desarrollando con herramientas accesibles. Siempre con un enfoque práctico y sencillo.</p>
+  </section>
+
+  <section id="contacto">
+    <h3>Contacto</h3>
+    <p>¿Querés hablar conmigo? Escribime a:  
+      <strong>micorreo@ejemplo.com</strong></p>
+  </section>
+
   <footer>
-    <p>© 2025 Cejota</p>
+    <p>© 2025 Mi Landing Page - Creado con ❤️ por Carlos</p>
   </footer>
+
+  <script>
+    // Script para menú hamburguesa
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav ul');
+
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+  </script>
 </body>
 </html>
-
