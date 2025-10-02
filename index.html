@@ -137,6 +137,7 @@
       background: #fff3e0;
       padding: 1.5rem;
       border-radius: 10px;
+      text-align: center;
     }
 
     .frase {
@@ -145,6 +146,12 @@
       color: #444;
       border-left: 4px solid #ff9800;
       padding-left: 1rem;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+    }
+
+    .frase.mostrar {
+      opacity: 1;
     }
 
     footer {
@@ -189,55 +196,12 @@
   </section>
 
   <section id="frases">
-  <h3>Frases motivacionales</h3>
-  <div class="frases">
-    <p id="frase" class="frase">Haz clic en el botón para ver una frase motivadora.</p>
-    <button onclick="mostrarFrase()" class="btn">Ver frase</button>
-  </div>
-</section>
-
-<style>
-  .frase {
-    font-style: italic;
-    font-size: 1.1rem;
-    color: #444;
-    border-left: 4px solid #ff9800;
-    padding-left: 1rem;
-    opacity: 0;
-    transition: opacity 0.6s ease-in-out;
-  }
-
-  .frase.mostrar {
-    opacity: 1;
-  }
-</style>
-
-<script>
-  const frases = [
-    "Cada pequeño paso te acerca a tu meta.",
-    "El éxito es la suma de pequeños esfuerzos repetidos día tras día.",
-    "Nunca es tarde para empezar de nuevo.",
-    "Tu única competencia sos vos mismo de ayer.",
-    "Cree en ti mismo y estarás a mitad de camino.",
-    "Haz hoy lo que otros no quieren, haz mañana lo que otros no pueden."
-  ];
-
-  const fraseElemento = document.getElementById("frase");
-
-  function mostrarFrase() {
-    const index = Math.floor(Math.random() * frases.length);
-    fraseElemento.classList.remove("mostrar"); // Reiniciar animación
-    setTimeout(() => {
-      fraseElemento.innerText = frases[index];
-      fraseElemento.classList.add("mostrar");
-    }, 100); // Pequeño retraso para reiniciar el fade-in
-  }
-
-  // Mostrar frase al cargar la página
-  window.onload = mostrarFrase;
-</script>
-
-
+    <h3>Frases motivacionales</h3>
+    <div class="frases">
+      <p id="frase" class="frase">Haz clic en el botón para ver una frase motivadora.</p>
+      <button onclick="mostrarFrase()" class="btn">Ver frase</button>
+    </div>
+  </section>
 
   <section id="contacto">
     <h3>Contacto</h3>
@@ -250,15 +214,37 @@
   </footer>
 
   <script>
-    // Script para menú hamburguesa
+    // Menú hamburguesa
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('nav ul');
 
     toggle.addEventListener('click', () => {
       nav.classList.toggle('active');
     });
+
+    // Frases motivacionales aleatorias con fade-in
+    const frases = [
+      "Cada pequeño paso te acerca a tu meta.",
+      "El éxito es la suma de pequeños esfuerzos repetidos día tras día.",
+      "Nunca es tarde para empezar de nuevo.",
+      "Tu única competencia sos vos mismo de ayer.",
+      "Cree en ti mismo y estarás a mitad de camino.",
+      "Haz hoy lo que otros no quieren, haz mañana lo que otros no pueden."
+    ];
+
+    const fraseElemento = document.getElementById("frase");
+
+    function mostrarFrase() {
+      const index = Math.floor(Math.random() * frases.length);
+      fraseElemento.classList.remove("mostrar"); // reinicia animación
+      setTimeout(() => {
+        fraseElemento.innerText = frases[index];
+        fraseElemento.classList.add("mostrar");
+      }, 100);
+    }
+
+    // Mostrar frase al cargar la página
+    window.onload = mostrarFrase;
   </script>
 </body>
 </html>
-
-
